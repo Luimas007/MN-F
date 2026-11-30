@@ -5,6 +5,7 @@ import { useShop } from "./shop";
 import { ProductCard } from "./ui";
 
 const bracket = productBySlug("twin-bracket-system");
+const pearl = productBySlug("pearl-bracket-set");
 const views = ["Tie wings", "Mesh base"];
 
 function BracketInspection({ onClose, returnFocus }) {
@@ -96,17 +97,16 @@ function StudioFeature() {
         <div className="studio-shell stage-interior">
           <div className="studio-copy">
             <div className="studio-kicker">
-              <span className="studio-rule" />
+              <span className="studio-rule" aria-hidden="true" />
               Precision Studio <span className="kicker-slash">/</span>{" "}
               Orthodontics
             </div>
-            <h1 id="studio-title">
-              The twin <br />
-              bracket<span>.</span>
+            <h1 id="studio-title" className="studio-masthead">
+              <span>M.N.</span> <span>DENTECH</span>
             </h1>
             <p>
-              Four tie wings. One precisely defined slot. Explore the stainless
-              steel bracket at the centre of a fixed appliance.
+              Orthodontic supplies for the practice. Explore our Pearl bracket
+              sets, metal brackets and archwire collections.
             </p>
             <div className="studio-actions">
               <a className="studio-primary" href={href("catalogue")}>
@@ -116,7 +116,7 @@ function StudioFeature() {
                 className="studio-secondary"
                 href={href("product/" + bracket.slug)}
               >
-                View product
+                View twin bracket
               </a>
             </div>
           </div>
@@ -134,7 +134,7 @@ function StudioFeature() {
         <div className="studio-shell studio-strip-inner">
           <span className="strip-title">
             <span className="studio-rule" />
-            System specifications
+            Twin bracket system
           </span>
           <dl>
             {Object.entries(bracket.specifications).map(([key, value]) => (
@@ -162,6 +162,24 @@ export function StudioHome() {
     <div className="studio-home">
       <StudioFeature />
       <div className="studio-shell">
+        <section className="pearl-feature" aria-labelledby="pearl-heading">
+          <div className="pearl-copy">
+            <span className="studio-label">M.N. Dentech collection</span>
+            <h2 id="pearl-heading">Pearl brackets</h2>
+            <a href={href("product/" + pearl.slug)}>Explore the Pearl set</a>
+          </div>
+          <div className="pearl-photo">
+            <img className="pearl-emblem" src="/assets/logo-mark.svg" alt="" />
+            <img
+              className="pearl-pack"
+              src={pearl.image}
+              alt="Pearl brackets in the original M.N. Dentech tray"
+              width="513"
+              height="266"
+              loading="lazy"
+            />
+          </div>
+        </section>
         <section className="studio-families" aria-labelledby="families-heading">
           <div className="studio-heading">
             <h2 id="families-heading">
