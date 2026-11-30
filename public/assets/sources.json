@@ -130,5 +130,13 @@
     "subject": "Illustrative fixed appliance teaching model",
     "method": "Built-in image generation",
     "prompt": "A premium orthodontic studio product photograph, landscape 4:3. A single translucent frost-clear resin orthodontic teaching model, both upper and lower dental arches, aligned ivory white teeth wearing beautifully machined SILVER METAL BRACKETS linked by a thin metallic archwire. No pink gums, clear glass-like acrylic gums. Dynamic three-quarter front angle facing towards left, a gentle 12 degree tilt, floating above a pale lavender seamless studio backdrop, subtle soft shadow below. Model fills 72 percent of the frame, entire model visible, luxurious diffused lighting from upper left, strong tactile clarity on front brackets and realistic reflections on frosted resin. Background is solid pastel cool lilac #e9e5f8, no patterns. Dental catalogue editorial cover. No text, graphics, labels, symbols, border, hands or packaging."
+  },
+  {
+    "file": "studio-bracket.webp",
+    "mobile": "studio-bracket-small.webp",
+    "subject": "Illustrative stainless steel twin bracket on archwire",
+    "reference": "brackets.webp",
+    "method": "Built-in image generation",
+    "prompt": "Create a luxury industrial still life for a precision orthodontic product launch, wide landscape 3:2, edge to edge photograph. The reference is the shape of the stainless steel orthodontic TWIN BRACKET: faithfully preserve the distinctive four folded tie wings, central narrow archwire slot, tiny straight base, subtle undercut and asymmetrical hook. Place a single monumental macro bracket on a sleek fine gently curved steel archwire running THROUGH the slot from lower left to upper right and continuing out of frame. Three-quarter view, sculptural rotation 15 degrees clockwise; bracket floats centrally, fully visible, filling about 65 percent of frame width and height, wire sweeping across the surrounding darkness. Exquisitely real brushed platinum surfaces with subtle directional machining lines and precise polished edges. Long rectangular white softboxes create crisp silver reflection bands and one fine ice blue reflection. Deep ink blue studio backdrop, near black #101721 to left edge with slightly lighter midnight blue on right. One object in space, no stage, no teeth, no gums, no plaque. High contrast professional medium format focus-stacked product photograph, rich darks with clear silver highlights. No text, numbers, graphics, grids, glow, sparkles, UI, borders or logos."
   }
 ]

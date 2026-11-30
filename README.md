@@ -1,12 +1,12 @@
 # MN Dentech design concepts
 
-Run `npm ci` and `npm run dev`. Open the URL printed by Vite. The selector in the top bar changes concepts.
+Run `npm ci` and `npm run dev`. Open the URL printed by Vite. Precision Studio opens by default. Its footer contains the concept selector.
 
-| Concept          | Entry point    | Shopping approach                                                                             |
-| ---------------- | -------------- | --------------------------------------------------------------------------------------------- |
-| Precision Studio | `/#/studio`    | Collection-led storefront with a studio model, featured families and product recommendations. |
-| Fieldbook        | `/#/fieldbook` | Editorial catalogue with specimen photography, a collection index and horizontal filters.     |
-| Clinic Workbench | `/#/workbench` | Search-first procurement desk with quick-add rows and recent order access.                    |
+| Concept          | Entry point    | Shopping approach                                                                         |
+| ---------------- | -------------- | ----------------------------------------------------------------------------------------- |
+| Precision Studio | `/#/studio`    | Macro bracket study, two-view product inspection and a shoppable product family index.    |
+| Fieldbook        | `/#/fieldbook` | Editorial catalogue with specimen photography, a collection index and horizontal filters. |
+| Clinic Workbench | `/#/workbench` | Search-first procurement desk with quick-add rows and recent order access.                |
 
 ## Demo behaviour
 

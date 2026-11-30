@@ -7,6 +7,7 @@ import { Catalogue, Detail } from "./catalogue";
 import { Cart, Checkout, Orders } from "./orders";
 import { Home, Categories } from "./home";
 import "./style.css";
+import "./studio.css";
 class Boundary extends Component {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -50,7 +51,7 @@ function App() {
         <main tabIndex={-1} id="main-content" className="wrap">
           <Boundary key={location.hash}>{content}</Boundary>
         </main>
-        <Footer />
+        <Footer page={page} slug={slug} />
       </div>
     </ShopProvider>
   );

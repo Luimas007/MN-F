@@ -1,106 +1,9 @@
-import React, { useState } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
-  Layers3,
-  SlidersHorizontal,
-  PackageCheck,
-  ScanLine,
-  Search,
-  ListFilter,
-} from "lucide-react";
+import React from "react";
+import { ArrowRight, ArrowUpRight, PackageCheck, Search } from "lucide-react";
 import { families, products } from "./data";
 import { useShop } from "./shop";
 import { FamilyCard, ProductCard, SectionHead, Tag, Photo } from "./ui";
-const slides = [
-  {
-    lead: "Precision tools.",
-    accent: "Confident smiles.",
-    copy: "Explore orthodontic brackets, archwires, and clinical essentials for your practice.",
-    image: "hero",
-    caption: "Fixed appliance system",
-    label: "Orthodontic collection",
-    to: "catalogue",
-    button: "Explore catalogue",
-  },
-  {
-    lead: "Explore the",
-    accent: "bracket collection.",
-    copy: "Compare bracket families, prescriptions, and slot sizes for your next practice order.",
-    image: "bracket-hero",
-    caption: "Twin bracket detail",
-    label: "Bracket collection",
-    to: "catalogue/brackets",
-    button: "Explore brackets",
-  },
-  {
-    lead: "Find your",
-    accent: "arch form.",
-    copy: "Browse preformed archwires by material, cross-section, and dimensions.",
-    image: "archwires",
-    caption: "Preformed archwires",
-    label: "Archwire collection",
-    to: "catalogue/archwires",
-    button: "Explore archwires",
-  },
-];
-function StudioHero() {
-  const { href } = useShop();
-  const [idx, setIdx] = useState(0);
-  const s = slides[idx];
-  return (
-    <section className={"hero slide-" + idx} aria-label="Featured collection">
-      <div className="heroimage">
-        <Photo
-          key={s.image}
-          src={"/assets/" + s.image + ".webp"}
-          alt={s.caption}
-          priority
-        />
-      </div>
-      <div className="herocopy">
-        <Tag>{s.label}</Tag>
-        <h1>
-          {s.lead}
-          <br />
-          <em>{s.accent}</em>
-        </h1>
-        <p>{s.copy}</p>
-        <a className="btn" href={href(s.to)}>
-          {s.button}
-          <ArrowRight size={17} />
-        </a>
-      </div>
-      <div className="herocontrols">
-        <button
-          className="round"
-          aria-label="Previous collection"
-          onClick={() => setIdx((idx + 2) % 3)}
-        >
-          <ChevronLeft size={16} />
-        </button>
-        <span className="slidecount">
-          0{idx + 1}
-          <i />
-          03
-        </span>
-        <button
-          className="round"
-          aria-label="Next collection"
-          onClick={() => setIdx((idx + 1) % 3)}
-        >
-          <ChevronRight size={16} />
-        </button>
-      </div>
-      <div className="herocaption">
-        <ScanLine size={15} />
-        {s.caption}
-      </div>
-    </section>
-  );
-}
+import { StudioHome } from "./studio";
 function FieldHero() {
   const { href } = useShop();
   return (
@@ -198,6 +101,7 @@ export function Categories({ standalone = false }) {
 }
 export function Home() {
   const { concept, href } = useShop();
+  if (concept === "studio") return <StudioHome />;
   const popular = (
     <section className="section">
       <SectionHead
@@ -215,34 +119,7 @@ export function Home() {
   );
   return (
     <>
-      {concept === "studio" ? (
-        <StudioHero />
-      ) : concept === "fieldbook" ? (
-        <FieldHero />
-      ) : (
-        <WorkHero />
-      )}
-      {concept === "studio" && (
-        <div className="services">
-          {[
-            [Layers3, "Specialist range", "Six orthodontic product families"],
-            [
-              SlidersHorizontal,
-              "Technical specifications",
-              "Compare materials and dimensions",
-            ],
-            [PackageCheck, "Practice ordering", "Shop and track your supplies"],
-          ].map(([Icon, title, text]) => (
-            <div key={title}>
-              <Icon />
-              <div>
-                <b>{title}</b>
-                <small>{text}</small>
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+      {concept === "fieldbook" ? <FieldHero /> : <WorkHero />}
       {concept === "workbench" ? (
         <>
           {popular}

@@ -48,6 +48,28 @@ export function Brand() {
     </a>
   );
 }
+function ConceptSwitch({ nextPage }) {
+  const { concept } = useShop();
+  return (
+    <label className="switch">
+      <Layers3 size={14} />
+      <select
+        aria-label="Design concept"
+        value={concept}
+        onChange={(e) => {
+          location.hash = path(e.target.value, nextPage);
+        }}
+      >
+        {Object.entries(concepts).map(([id, name]) => (
+          <option key={id} value={id}>
+            {name}
+          </option>
+        ))}
+      </select>
+      <ChevronDown size={13} />
+    </label>
+  );
+}
 export function Header({ page, slug }) {
   const { concept, href, cart } = useShop();
   const [menu, setMenu] = useState(false);
@@ -73,30 +95,16 @@ export function Header({ page, slug }) {
       >
         Skip to content
       </a>
-      <div className="topbar">
-        <div className="wrap">
-          <span className="topline">
-            <Boxes size={15} /> Professional orthodontic supplies
-          </span>
-          <label className="switch">
-            <Layers3 size={14} />
-            <select
-              aria-label="Design concept"
-              value={concept}
-              onChange={(e) => {
-                location.hash = path(e.target.value, nextPage);
-              }}
-            >
-              {Object.entries(concepts).map(([id, name]) => (
-                <option key={id} value={id}>
-                  {name}
-                </option>
-              ))}
-            </select>
-            <ChevronDown size={13} />
-          </label>
+      {concept !== "studio" && (
+        <div className="topbar">
+          <div className="wrap">
+            <span className="topline">
+              <Boxes size={15} /> Professional orthodontic supplies
+            </span>
+            <ConceptSwitch nextPage={nextPage} />
+          </div>
         </div>
-      </div>
+      )}
       <header>
         <div className="wrap navrow">
           <Brand />
@@ -149,7 +157,7 @@ export function Header({ page, slug }) {
     </>
   );
 }
-export function Footer() {
+export function Footer({ page, slug }) {
   const { href, concept } = useShop();
   return (
     <footer>
@@ -158,7 +166,20 @@ export function Footer() {
         <span>Orthodontic supply catalogue</span>
         <a href={href("catalogue")}>Catalogue</a>
         <a href={href("orders")}>Orders</a>
-        <small>{concepts[concept]} · Demo store</small>
+        {concept === "studio" ? (
+          <div className="studio-footer-tools">
+            <small>Demo store</small>
+            <ConceptSwitch
+              nextPage={
+                page === "orders"
+                  ? "orders"
+                  : [page, slug].filter(Boolean).join("/")
+              }
+            />
+          </div>
+        ) : (
+          <small>{concepts[concept]} · Demo store</small>
+        )}
       </div>
     </footer>
   );

@@ -8,11 +8,23 @@ for (const concept of ["studio", "fieldbook", "workbench"]) {
     await page.evaluate(() => document.fonts.ready);
     await expect(page).toHaveScreenshot(concept + "-home.png");
     if (concept === "studio") {
-      await page.getByRole("button", { name: "Next collection" }).click();
+      const trigger = page.getByRole("button", { name: "Inspect bracket" });
+      await trigger.click();
+      const dialog = page.getByRole("dialog", { name: "Twin Bracket System" });
+      await expect(dialog).toBeVisible();
+      await dialog.getByRole("button", { name: "Next view" }).click();
+      await expect(dialog.locator("figcaption")).toHaveText("Mesh base");
+      await dialog.getByRole("button", { name: "Previous view" }).click();
+      await expect(dialog.locator("figcaption")).toHaveText("Tie wings");
+      await page.keyboard.press("Escape");
+      await expect(dialog).toHaveCount(0);
+      await expect(trigger).toBeFocused();
+      await trigger.click();
+      await page.getByRole("link", { name: "Product details" }).click();
       await expect(
-        page.getByRole("link", { name: "Explore brackets" }),
+        page.getByRole("heading", { name: "Technical specifications" }),
       ).toBeVisible();
-      await page.getByRole("button", { name: "Previous collection" }).click();
+      await page.goBack();
     }
     await page.locator(".familycard").first().click();
     await expect(page.getByLabel("Product category")).toHaveValue("brackets");
