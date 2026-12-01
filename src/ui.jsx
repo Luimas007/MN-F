@@ -1,20 +1,7 @@
 import React, { useState } from "react";
-import {
-  ArrowUpRight,
-  ChevronDown,
-  Layers3,
-  Search,
-  ShoppingBag,
-  Package,
-  Menu,
-  X,
-  Plus,
-  ImageOff,
-  Grid2X2,
-  Boxes,
-} from "lucide-react";
-import { concepts, familyBySlug, money } from "./data";
-import { useShop, path } from "./shop";
+import { ArrowUpRight, Plus, ImageOff, Grid2X2 } from "lucide-react";
+import { familyBySlug, money } from "./data";
+import { useShop } from "./shop";
 import { StudioHeader } from "./studio-header";
 export function Photo({ src, alt, className = "", priority = false }) {
   const [failed, setFailed] = useState(false);
@@ -49,41 +36,7 @@ export function Brand() {
     </a>
   );
 }
-function ConceptSwitch({ nextPage }) {
-  const { concept } = useShop();
-  return (
-    <label className="switch">
-      <Layers3 size={14} />
-      <select
-        aria-label="Design concept"
-        value={concept}
-        onChange={(e) => {
-          location.hash = path(e.target.value, nextPage);
-        }}
-      >
-        {Object.entries(concepts).map(([id, name]) => (
-          <option key={id} value={id}>
-            {name}
-          </option>
-        ))}
-      </select>
-      <ChevronDown size={13} />
-    </label>
-  );
-}
 export function Header({ page, slug }) {
-  const { concept, href, cart } = useShop();
-  const [menu, setMenu] = useState(false);
-  const nextPage =
-    page === "orders"
-      ? "orders"
-      : [page, slug].filter(Boolean).join("/") +
-        (location.hash.includes("?") ? "?" + location.hash.split("?")[1] : "");
-  const links = [
-    ["", "Home"],
-    ["catalogue", "Catalogue"],
-    ["categories", "Categories"],
-  ];
   return (
     <>
       <a
@@ -96,83 +49,14 @@ export function Header({ page, slug }) {
       >
         Skip to content
       </a>
-      {concept === "studio" ? (
-        <StudioHeader page={page} slug={slug}>
-          <Brand />
-        </StudioHeader>
-      ) : (
-        <>
-          <div className="topbar">
-            <div className="wrap">
-              <span className="topline">
-                <Boxes size={15} /> Professional orthodontic supplies
-              </span>
-              <ConceptSwitch nextPage={nextPage} />
-            </div>
-          </div>
-          <header>
-            <div className="wrap navrow">
-              <Brand />
-              <nav
-                className={menu ? "opened" : ""}
-                aria-label="Main navigation"
-              >
-                {links.map(([p, label]) => (
-                  <a
-                    key={p}
-                    className={page === p ? "active" : ""}
-                    aria-current={page === p ? "page" : undefined}
-                    href={href(p)}
-                    onClick={() => setMenu(false)}
-                  >
-                    {label}
-                  </a>
-                ))}
-              </nav>
-              <div className="navtools">
-                <a
-                  href={href("catalogue?focus=search")}
-                  aria-label="Search catalogue"
-                >
-                  <Search />
-                </a>
-                <a
-                  href={href("orders")}
-                  aria-label="Orders"
-                  className="orderlink"
-                >
-                  <Package />
-                  <span>Orders</span>
-                </a>
-                <a
-                  className="cartlink"
-                  href={href("cart")}
-                  aria-label={
-                    "Cart, " + cart.reduce((s, i) => s + i.qty, 0) + " items"
-                  }
-                >
-                  <ShoppingBag />
-                  <span>Cart</span>
-                  <b>{cart.reduce((s, i) => s + i.qty, 0)}</b>
-                </a>
-                <button
-                  aria-label="Toggle navigation"
-                  aria-expanded={menu}
-                  className="hamburger"
-                  onClick={() => setMenu(!menu)}
-                >
-                  {menu ? <X /> : <Menu />}
-                </button>
-              </div>
-            </div>
-          </header>
-        </>
-      )}
+      <StudioHeader page={page} slug={slug}>
+        <Brand />
+      </StudioHeader>
     </>
   );
 }
-export function Footer({ page, slug }) {
-  const { href, concept } = useShop();
+export function Footer() {
+  const { href } = useShop();
   return (
     <footer>
       <div className="wrap">
@@ -180,21 +64,8 @@ export function Footer({ page, slug }) {
         <span>Orthodontic supply catalogue</span>
         <a href={href("catalogue")}>Catalogue</a>
         <a href={href("orders")}>Orders</a>
-        {concept === "studio" && <a href={href("contact")}>Contact us</a>}
-        {concept === "studio" ? (
-          <div className="studio-footer-tools">
-            <small>Demo store</small>
-            <ConceptSwitch
-              nextPage={
-                page === "orders"
-                  ? "orders"
-                  : [page, slug].filter(Boolean).join("/")
-              }
-            />
-          </div>
-        ) : (
-          <small>{concepts[concept]} · Demo store</small>
-        )}
+        <a href={href("contact")}>Contact us</a>
+        <small>Demo store</small>
       </div>
     </footer>
   );
@@ -211,6 +82,12 @@ export function ProductCard({ p }) {
         <a href={href("product/" + p.slug)}>
           <h3>{p.name}</h3>
         </a>
+        <p className="card-spec">
+          {Object.values(p.specifications)
+            .filter((value) => typeof value === "string")
+            .slice(0, 2)
+            .join(" · ")}
+        </p>
         <div className="cardfoot">
           <strong>{money(p.price)}</strong>
           <button

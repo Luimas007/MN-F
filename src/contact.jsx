@@ -5,9 +5,17 @@ import { productBySlug } from "./data";
 
 const email = "mndentech@yahoo.com";
 const phones = ["01832067928", "01552320402"];
-export function Contact() {
+export function Contact({ slug }) {
   const { href } = useShop();
-  const pearl = productBySlug("pearl-bracket-set");
+  const subjectProduct = productBySlug(slug);
+  const featured = subjectProduct || productBySlug("pearl-bracket-set");
+  const mailbox =
+    "mailto:" +
+    email +
+    (subjectProduct
+      ? "?subject=" +
+        encodeURIComponent("Product enquiry — " + subjectProduct.name)
+      : "");
   return (
     <section className="contact-page">
       <div className="contact-copy">
@@ -18,14 +26,17 @@ export function Contact() {
           Contact us<span>.</span>
         </h1>
         <p>
-          Ask about an orthodontic product, a prescription or a catalogue
-          specification. Include the product name so our team can help.
+          {subjectProduct
+            ? "Ask our team about " +
+              subjectProduct.name +
+              ". The product name will be included in your email subject."
+            : "Ask about an orthodontic product, a prescription or a catalogue specification. Include the product name so our team can help."}
         </p>
         <div className="contact-channel">
           <Mail aria-hidden="true" size={20} />
           <div>
             <h2>Email us</h2>
-            <a href={"mailto:" + email}>{email}</a>
+            <a href={mailbox}>{email}</a>
           </div>
         </div>
         <div className="contact-channel">
@@ -44,14 +55,14 @@ export function Contact() {
         <img className="contact-mark" src="/assets/logo-mark.svg" alt="" />
         <img
           className="contact-product"
-          src={pearl.image}
-          alt="Pearl bracket set in its original MN Dentech tray"
+          src={featured.image}
+          alt={featured.images[0].alt}
           width="513"
           height="266"
         />
         <figcaption>
-          <span>Pearl Bracket Set</span>
-          <a href={href("product/" + pearl.slug)}>View product</a>
+          <span>{featured.name}</span>
+          <a href={href("product/" + featured.slug)}>View product</a>
         </figcaption>
       </figure>
     </section>

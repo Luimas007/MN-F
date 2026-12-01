@@ -1,8 +1,3 @@
-export const concepts = {
-  studio: "Precision Studio",
-  fieldbook: "Fieldbook",
-  workbench: "Clinic Workbench",
-};
 export const families = [
   ["brackets", "Brackets", "Bracket systems", "Prescription and slot options"],
   ["archwires", "Archwires", "Archwires", "Wire forms and dimensions"],

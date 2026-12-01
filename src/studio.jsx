@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Focus, X } from "lucide-react";
 import { families, products, productBySlug } from "./data";
 import { useShop } from "./shop";
-import { ProductCard } from "./ui";
+import { ProductCard, FamilyCard } from "./ui";
 
 const bracket = productBySlug("twin-bracket-system");
 const pearl = productBySlug("pearl-bracket-set");
@@ -228,5 +228,18 @@ export function StudioHome() {
         </section>
       </div>
     </div>
+  );
+}
+
+export function Categories() {
+  return (
+    <section className="page">
+      <h1>All product families</h1>
+      <div className="familygrid">
+        {families.map((f) => (
+          <FamilyCard key={f.slug} f={f} />
+        ))}
+      </div>
+    </section>
   );
 }

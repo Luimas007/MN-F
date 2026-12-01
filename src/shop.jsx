@@ -2,8 +2,8 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { exampleOrders, productBySlug } from "./data";
 const Context = createContext(null);
 export const useShop = () => useContext(Context);
-export const path = (concept, page = "") =>
-  "#/" + concept + (page ? "/" + page : "");
+const href = (page = "") => "#/studio" + (page ? "/" + page : "");
+const storageKey = "mn-demo-v1-studio";
 export function useRoute() {
   const [hash, setHash] = useState(location.hash);
   useEffect(() => {
@@ -15,19 +15,19 @@ export function useRoute() {
     return () => window.removeEventListener("hashchange", update);
   }, []);
   const [pathname, query] = hash.replace(/^#\/?/, "").split("?");
-  const [concept = "studio", page = "", slug = ""] = pathname.split("/");
+  const [page = "", slug = ""] = pathname
+    .replace(/^studio(?:\/|$)/, "")
+    .split("/");
   return {
-    concept: concept || "studio",
     page,
     slug,
     query: new URLSearchParams(query),
   };
 }
-export function ShopProvider({ concept, children }) {
-  const key = "mn-demo-v1-" + concept;
+export function ShopProvider({ children }) {
   const [state, setState] = useState(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(key));
+      const saved = JSON.parse(localStorage.getItem(storageKey));
       if (Array.isArray(saved?.cart) && Array.isArray(saved?.orders))
         return saved;
     } catch {}
@@ -36,9 +36,9 @@ export function ShopProvider({ concept, children }) {
   const [toast, setToast] = useState(null);
   useEffect(() => {
     try {
-      localStorage.setItem(key, JSON.stringify(state));
+      localStorage.setItem(storageKey, JSON.stringify(state));
     } catch {}
-  }, [state, key]);
+  }, [state]);
   useEffect(() => {
     if (!toast) return;
     const id = setTimeout(() => setToast(null), 3000);
@@ -79,13 +79,12 @@ export function ShopProvider({ concept, children }) {
       ],
       cart: [],
     }));
-    location.hash = path(concept, "orders/" + id + "?placed=1");
+    location.hash = href("orders/" + id + "?placed=1");
   }
   return (
     <Context.Provider
       value={{
-        concept,
-        href: (p) => path(concept, p),
+        href,
         ...state,
         add,
         quantity,
@@ -97,7 +96,7 @@ export function ShopProvider({ concept, children }) {
         {toast && (
           <>
             {toast.name} added{" "}
-            <a href={path(concept, "cart")} onClick={() => setToast(null)}>
+            <a href={href("cart")} onClick={() => setToast(null)}>
               View cart
             </a>
           </>

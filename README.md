@@ -1,24 +1,36 @@
-# MN Dentech design concepts
+# MN Dentech · Precision Studio
 
-Run `npm ci` and `npm run dev`. Open the URL printed by Vite. Precision Studio opens by default. Its footer contains the concept selector.
+A responsive React storefront for orthodontic supplies. The catalogue, cart, checkout, order tracking and contact page work locally with bundled assets and mock data.
 
-| Concept          | Entry point    | Shopping approach                                                                         |
-| ---------------- | -------------- | ----------------------------------------------------------------------------------------- |
-| Precision Studio | `/#/studio`    | Macro bracket study, two-view product inspection and a shoppable product family index.    |
-| Fieldbook        | `/#/fieldbook` | Editorial catalogue with specimen photography, a collection index and horizontal filters. |
-| Clinic Workbench | `/#/workbench` | Search-first procurement desk with quick-add rows and recent order access.                |
+## Run locally
 
-## Demo behaviour
+Use Node.js 22.12 or later and npm. From the project directory, run
 
-The React application uses illustrative USD prices, product specifications, delivery charges and orders. Each concept has a separate browser-local cart and order history. Checkout starts with editable sample details. Placing an order saves it to local storage and opens its tracking view. The seeded delivered order demonstrates the completed timeline. No payment is collected.
+```sh
+npm ci
+npm run dev
+```
 
-## Validation
+Open **http://localhost:5173/** or the local URL printed by Vite if the port is occupied. Press Ctrl+C in the terminal to stop the server. No environment variables or API credentials are required.
 
-- `npm run build` creates the static production site in `dist/`.
-- `npx playwright install chromium` installs the matching browser.
-- `npm test` checks the three concepts at 1440 × 960, 768 × 1024 and 390 × 844. Playwright starts Vite automatically.
-- Linux screenshot baselines are in `tests/store.spec.js-snapshots/`. After an intentional visual change, inspect the differences before running `npm test -- --update-snapshots`.
+## Preview the production build
 
-## Assets and structure
+```sh
+npm run build
+npm run preview
+```
 
-`src/data.js` holds mock families, products, prices and seeded orders. The storefront, product discovery and order components share the state and hash routes in `src/shop.jsx`. Fonts, product images and the enhanced official mark are served locally. Image provenance is recorded in `public/assets/sources.json`. The hero is an illustrative studio render. Supplier photos represent the prototype catalogue and need rights verification before commercial reuse.
+Open **http://localhost:4173/** or the URL printed in the terminal. Vite writes the deployable static files to `dist/`.
+
+## Run browser tests
+
+```sh
+npx playwright install chromium
+npm test
+```
+
+Playwright starts Vite automatically and checks desktop, tablet and mobile layouts. The suite covers visual baselines, keyboard navigation, product inspection, search, filters, product enquiries and a complete demo order. The committed screenshot baselines are for Linux Chromium. On a minimal Linux installation, use `npx playwright install --with-deps chromium` to install browser dependencies as well.
+
+## Project reference
+
+[Compact project context](./ortho.md) records the selected design, data model and demo behaviour. [Asset sources](./public/assets/sources.json) lists the original imagery and the illustrative hero.

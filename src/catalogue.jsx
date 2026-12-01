@@ -19,7 +19,7 @@ import {
 import { useShop } from "./shop";
 import { Empty, Photo, ProductCard, Tag, SectionHead } from "./ui";
 export function Catalogue({ slug, query }) {
-  const { href, concept } = useShop();
+  const { href } = useShop();
   const family = familyBySlug(slug);
   const [term, setTerm] = useState(query.get("q") || "");
   const [spec, setSpec] = useState("");
@@ -59,9 +59,7 @@ export function Catalogue({ slug, query }) {
   if (sort === "name") visible.sort((a, b) => a.name.localeCompare(b.name));
   return (
     <section className="page">
-      <Tag>
-        {concept === "fieldbook" ? "Collection index" : "Product discovery"}
-      </Tag>
+      <Tag>Product discovery</Tag>
       <h1>{family?.title || "Product catalogue"}</h1>
       <div className="cataloguelayout">
         <aside className="filters">
@@ -302,6 +300,12 @@ export function Detail({ slug }) {
               </div>
             ))}
           </dl>
+          <a
+            className="product-enquiry"
+            href={href("contact?product=" + p.slug)}
+          >
+            Ask about this product
+          </a>
         </div>
       </div>
       <div className="section">

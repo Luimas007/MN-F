@@ -171,7 +171,7 @@ export function Orders({ slug, placed }) {
     return (
       <Empty
         title="Order unavailable"
-        text="This order could not be found in this concept."
+        text="Check your order history on this device."
       />
     );
   if (o)

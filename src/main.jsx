@@ -1,9 +1,8 @@
 import React, { Component, Suspense, lazy, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { useRoute, ShopProvider } from "./shop";
-import { concepts } from "./data";
 import { Header, Footer, Empty } from "./ui";
-import { Home, Categories } from "./home";
+import { StudioHome, Categories } from "./studio";
 import "./style.css";
 import "./studio.css";
 import "./navigation.css";
@@ -35,20 +34,18 @@ class Boundary extends Component {
   }
 }
 function App() {
-  const { concept: raw, page, slug, query } = useRoute();
-  const concept = Object.hasOwn(concepts, raw) ? raw : "studio";
+  const { page, slug, query } = useRoute();
   useEffect(() => {
     document.title =
       (page ? page.charAt(0).toUpperCase() + page.slice(1) + " · " : "") +
-      concepts[concept] +
-      " | MN Dentech";
-  }, [page, concept]);
+      "Precision Studio | MN Dentech";
+  }, [page]);
   const content = {
-    "": <Home />,
+    "": <StudioHome />,
     catalogue: <Catalogue slug={slug} query={query} />,
-    categories: <Categories standalone />,
+    categories: <Categories />,
     product: <Detail slug={slug} />,
-    contact: <Contact />,
+    contact: <Contact slug={query.get("product")} />,
     cart: <Cart />,
     checkout: <Checkout />,
     orders: <Orders slug={slug} placed={query.has("placed")} />,
@@ -56,8 +53,8 @@ function App() {
     <Empty title="Page unavailable" text="Browse all orthodontic supplies." />
   );
   return (
-    <ShopProvider key={concept} concept={concept}>
-      <div className={"site " + concept}>
+    <ShopProvider>
+      <div className="site studio">
         <Header key={page} page={page} slug={slug} />
         <main tabIndex={-1} id="main-content" className="wrap">
           <Boundary key={location.hash}>
@@ -72,7 +69,7 @@ function App() {
             </Suspense>
           </Boundary>
         </main>
-        <Footer page={page} slug={slug} />
+        <Footer />
       </div>
     </ShopProvider>
   );

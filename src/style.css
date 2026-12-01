@@ -4,12 +4,6 @@
   font-weight: 100 1000;
   font-display: swap;
 }
-@font-face {
-  font-family: Instrument Serif;
-  src: url("/fonts/instrument-serif.woff2") format("woff2");
-  font-style: italic;
-  font-display: swap;
-}
 * {
   box-sizing: border-box;
 }
@@ -98,18 +92,6 @@ main:focus {
   width: min(1440px, 92%);
   margin-inline: auto;
 }
-.topbar {
-  background: #30243f;
-  color: white;
-  font-size: 12px;
-}
-.topbar .wrap,
-.navrow,
-.topline,
-.switch,
-.navtools,
-.navtools a,
-.navtools button,
 nav,
 .textlink,
 .btn,
@@ -125,50 +107,13 @@ nav,
 .statusbanner,
 footer .wrap,
 .filters h2,
-.searchbox,
-.fieldindex a,
-.workhero form,
-.promo {
+.searchbox {
   display: flex;
   align-items: center;
-}
-.topbar .wrap {
-  height: 33px;
-  justify-content: space-between;
-}
-.topline,
-.switch {
-  gap: 8px;
-}
-.switch {
-  position: relative;
-}
-.switch select {
-  color: inherit;
-  background: transparent;
-  border: 0;
-  appearance: none;
-  padding: 3px 20px 3px 0;
-  font-weight: 550;
-  cursor: pointer;
-  font-size: 12px;
-}
-.switch option {
-  color: #26222c;
-  background: white;
-}
-.switch > svg:last-child {
-  position: absolute;
-  right: 0;
-  pointer-events: none;
 }
 header {
   border-bottom: 1px solid var(--edge);
   background: var(--paper);
-}
-.navrow {
-  min-height: 78px;
-  gap: 5%;
 }
 .brand {
   width: 215px;
@@ -202,41 +147,6 @@ nav a.active:after {
   background: currentColor;
   left: calc(50% - 8px);
 }
-.navtools {
-  margin-left: auto;
-  gap: 22px;
-  font-size: 14px;
-  font-weight: 550;
-}
-.navtools a,
-.navtools button {
-  gap: 7px;
-  min-height: 40px;
-}
-.navtools svg {
-  width: 18px;
-  height: 18px;
-  stroke-width: 1.7;
-}
-.navtools .cartlink {
-  background: var(--wash);
-  padding: 0 13px;
-  border: 1px solid var(--edge);
-  border-radius: 8px;
-  gap: 8px;
-}
-.cartlink b {
-  font-size: 11px;
-  border-radius: 50%;
-  min-width: 18px;
-  line-height: 18px;
-  text-align: center;
-  color: white;
-  background: var(--primary);
-}
-.navtools .hamburger {
-  display: none;
-}
 .skip {
   position: absolute;
   top: -100px;
@@ -260,20 +170,6 @@ nav a.active:after {
   width: 18px;
   height: 2px;
   background: currentColor;
-}
-.fieldhero h1 {
-  font-size: clamp(58px, 5.45vw, 86px);
-  font-weight: 550;
-  line-height: 0.99;
-  letter-spacing: -0.068em;
-  margin: 22px 0 15px;
-}
-.fieldhero h1 em {
-  font-family: "Instrument Serif", Georgia, serif;
-  color: var(--accent);
-  font-weight: 400;
-  letter-spacing: -0.035em;
-  font-size: 1.1em;
 }
 .btn {
   width: fit-content;
@@ -312,8 +208,7 @@ nav a.active:after {
   align-items: end;
   margin-bottom: 21px;
 }
-.sectionhead h2,
-.promo h2 {
+.sectionhead h2 {
   font-size: clamp(30px, 3vw, 45px);
   letter-spacing: -0.055em;
   font-weight: 550;
@@ -397,8 +292,7 @@ nav a.active:after {
 .productbody small,
 .lineinfo small,
 .orderlist small,
-.summary small,
-.workhero aside small {
+.summary small {
   display: block;
   color: var(--muted);
   font-size: 13px;
@@ -413,18 +307,6 @@ nav a.active:after {
 }
 .cardfoot strong {
   font-weight: 650;
-}
-.promo {
-  background: var(--wash);
-  border: 1px solid var(--edge);
-  border-radius: var(--radius);
-  justify-content: space-between;
-  padding: 32px;
-  gap: 20px;
-  margin-bottom: 45px;
-}
-.promo h2 {
-  font-size: 29px;
 }
 footer {
   border-top: 1px solid var(--edge);
@@ -474,8 +356,7 @@ footer small {
   padding: 44px 0 30px;
   min-height: 65vh;
 }
-.page h1,
-.workhero h1 {
+.page h1 {
   font-size: clamp(38px, 4.25vw, 66px);
   letter-spacing: -0.058em;
   font-weight: 550;
@@ -532,8 +413,7 @@ footer small {
   text-decoration: underline;
   font-size: 14px;
 }
-.searchbox,
-.workhero form {
+.searchbox {
   border: 1px solid var(--edge);
   border-radius: 8px;
   gap: 12px;
@@ -541,8 +421,7 @@ footer small {
   background: white;
   color: #252132;
 }
-.searchbox input,
-.workhero input {
+.searchbox input {
   flex: 1;
   min-width: 0;
   background: transparent;
@@ -781,303 +660,15 @@ footer small {
   background: var(--primary);
   color: white;
 }
-.fieldbook {
-  --ink: #232c24;
-  --muted: #5c655a;
-  --accent: #386347;
-  --primary: #284e38;
-  --wash: #edeee4;
-  --paper: #fcfbf5;
-  --edge: #d6dacd;
-  --radius: 0px;
-}
-.fieldbook .topbar {
-  background: #284835;
-}
-.fieldbook .brand {
-  width: 224px;
-}
-.fieldbook .navrow {
-  justify-content: space-between;
-}
-.fieldbook .navtools {
-  margin-left: 0;
-}
-.fieldbook .btn,
-.fieldbook .cartlink {
-  border-radius: 0;
-}
-.fieldhero {
-  border-top: 3px solid var(--primary);
-  border-bottom: 1px solid var(--ink);
-  margin-top: 25px;
-  display: grid;
-  grid-template-columns: 1.08fr 1.15fr 0.69fr;
-  align-items: stretch;
-  gap: 22px;
-  padding: 25px 0;
-}
-.fieldtitle {
-  padding: 15px 0;
-}
-.fieldhero h1,
-.fieldbook h2,
-.fieldbook .page h1,
-.fieldbook .productbody h3,
-.fieldbook .familycard h3 {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.045em;
-}
-.fieldhero h1 {
-  font-size: clamp(54px, 5.4vw, 85px);
-  margin: 15px 0;
-}
-.fieldtitle p {
-  max-width: 350px;
-  margin-bottom: 20px;
-}
-.fieldhero figure {
-  background: #e7eada;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  min-width: 0;
-}
-.fieldhero figure img {
-  width: 85%;
-  height: 270px;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-}
-.fieldhero figcaption {
-  font: 12px monospace;
-  align-self: stretch;
-  border-top: 1px solid #b4bba8;
-  padding: 8px 14px;
-}
-.fieldindex {
-  border-left: 1px solid var(--edge);
-  padding: 12px 0 0 22px;
-}
-.fieldindex > b {
-  font:
-    italic 25px "Instrument Serif",
-    serif;
-}
-.fieldindex a {
-  justify-content: space-between;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--edge);
-  font-size: 14px;
-}
-.fieldbook .familygrid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 22px;
-}
-.fieldbook .familycard {
-  display: flex;
-  align-items: center;
-  border: 0;
-  border-bottom: 1px solid var(--edge);
-  padding: 10px 0;
-}
-.fieldbook .familypic {
-  height: 60px;
-  width: 80px;
-  background: var(--wash);
-}
-.fieldbook .familycard > div:last-child {
-  flex: 1;
-}
-.fieldbook .familycard h3 {
-  font-size: 21px;
-}
-.fieldbook .productpic,
-.fieldbook .detailphoto {
-  background: #eeeee6;
-}
-.fieldbook .cataloguelayout {
-  display: block;
-}
-.fieldbook .filters {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  background: transparent;
-  border-width: 1px 0;
-  margin: 0 0 18px;
-  padding: 12px 0;
-}
-.fieldbook .filters h2,
-.fieldbook .filters label {
-  margin: 0;
-}
-.fieldbook .filters label {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.fieldbook .filters select {
-  width: 155px;
-}
-.fieldbook .cataloguelayout .productgrid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-.fieldbook .detail {
-  grid-template-columns: 1.3fr 1fr;
-}
-.fieldbook .detailphoto {
-  height: 440px;
-}
-.fieldbook .summary {
-  border-top: 3px solid var(--primary);
-}
-.workbench {
-  --ink: #19322f;
-  --muted: #566764;
-  --accent: #18735b;
-  --primary: #17674f;
-  --wash: #edf4f1;
-  --edge: #d1ded9;
-  --radius: 7px;
-  background: #f6f9f7;
-}
-.workbench .topbar {
-  background: #143a32;
-}
-.workbench main {
-  padding-top: 22px;
-}
-.workhero {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  background: #163e35;
-  color: white;
-  border-radius: 10px;
-  overflow: hidden;
-}
-.workhero > div,
-.workhero aside {
-  padding: 35px;
-}
-.workhero p {
-  color: #d0e3da;
-}
-.workhero .eyebrow {
-  color: #a2d0b9;
-}
-.workhero h1 {
-  margin: 12px 0 6px;
-}
-.workhero form {
-  max-width: 610px;
-  margin-top: 20px;
-  padding-right: 5px;
-}
-.workhero form button {
-  background: #1b674e;
-  color: white;
-  padding: 7px 15px;
-  border-radius: 4px;
-}
-.workhero aside {
-  background: #d9ece0;
-  color: var(--ink);
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 8px;
-}
-.workhero aside > svg {
-  width: 34px;
-  height: 34px;
-  stroke-width: 1.4;
-}
-.workhero aside strong {
-  font: 26px monospace;
-}
-.workhero aside a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  text-decoration: underline;
-}
-.workbench .productgrid,
-.workbench .cataloguelayout .productgrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
-}
-.workbench .productcard {
-  display: flex;
-  align-items: stretch;
-}
-.workbench .productpic {
-  height: auto;
-  min-height: 100px;
-  width: 27%;
-  background: #eaf1ed;
-}
-.workbench .productbody {
-  flex: 1;
-  padding: 11px 15px;
-}
-.workbench .productbody h3 {
-  font-size: 17px;
-  margin: 2px 0 5px;
-}
-.workbench .cardfoot strong {
-  font: 14px monospace;
-}
-.workbench .familygrid {
-  gap: 8px;
-}
-.workbench .familycard {
-  border-top: 3px solid #81ae97;
-}
-.workbench .familypic {
-  background: #edf4f1;
-}
-.workbench .detailphoto {
-  height: 300px;
-}
-.workbench .purchase,
-.workbench .detail {
-  background: white;
-  padding: 25px;
-  border: 1px solid var(--edge);
-  border-radius: 7px;
-}
-.workbench .orderlist > a {
-  background: white;
-  border-left: 5px solid var(--accent);
-}
-.workbench .summary {
-  background: #e8f2ed;
-}
-.workbench .page h1 {
-  font-size: 42px;
-}
 @media (max-width: 1050px) {
   .wrap {
     width: 94%;
   }
-  .navrow {
-    gap: 4%;
-  }
   nav {
     gap: 20px;
   }
-  .brand,
-  .fieldbook .brand {
+  .brand {
     width: 180px;
-  }
-  .navtools {
-    gap: 13px;
   }
   .familygrid {
     gap: 8px;
@@ -1092,30 +683,12 @@ footer small {
     grid-template-columns: 180px minmax(0, 1fr);
     gap: 16px;
   }
-  .fieldhero {
-    grid-template-columns: 1fr 1.1fr 0.7fr;
-    gap: 14px;
-  }
-  .fieldindex {
-    padding-left: 12px;
-  }
   .productpic {
     height: 150px;
   }
 }
 @media (max-width: 800px) {
-  .navrow {
-    gap: 25px;
-    min-height: 68px;
-  }
-  .navtools {
-    gap: 12px;
-  }
-  .orderlink span {
-    display: none;
-  }
-  .brand,
-  .fieldbook .brand {
+  .brand {
     width: 150px;
   }
   nav {
@@ -1129,38 +702,10 @@ footer small {
     height: 100px;
   }
   .productgrid,
-  .cataloguelayout .productgrid,
-  .fieldbook .cataloguelayout .productgrid {
+  .cataloguelayout .productgrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .fieldhero {
-    grid-template-columns: 1fr 1fr;
-  }
-  .fieldindex {
-    grid-column: 1/-1;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px 16px;
-    border: none;
-    padding: 0;
-  }
-  .fieldindex > b {
-    font-size: 19px;
-  }
-  .fieldindex a {
-    gap: 2px;
-    padding: 4px 0;
-  }
-  .fieldbook .filters {
-    flex-wrap: wrap;
-  }
-  .workhero > div,
-  .workhero aside {
-    padding: 24px;
-  }
-  .detail,
-  .fieldbook .detail {
+  .detail {
     gap: 20px;
     grid-template-columns: 1fr 1fr;
   }
@@ -1168,14 +713,10 @@ footer small {
     gap: 20px;
     grid-template-columns: 1.2fr 1fr;
   }
-  .workbench .cataloguelayout .productgrid {
-    grid-template-columns: 1fr;
-  }
   .formgrid {
     grid-template-columns: 1fr;
   }
-  .detailphoto,
-  .fieldbook .detailphoto {
+  .detailphoto {
     height: 285px;
   }
   footer .wrap {
@@ -1186,45 +727,8 @@ footer small {
   .wrap {
     width: calc(100% - 32px);
   }
-  .topbar .wrap {
-    height: 30px;
-  }
-  .topline,
-  .switch select {
-    font-size: 10px;
-  }
-  .topline,
-  .switch {
-    gap: 5px;
-  }
-  .topline svg,
-  .switch > svg:first-child {
-    width: 12px;
-  }
-  .brand,
-  .fieldbook .brand {
+  .brand {
     width: 145px;
-  }
-  .navrow {
-    min-height: 62px;
-    position: relative;
-    gap: 10px;
-  }
-  .navtools .hamburger {
-    display: flex;
-    padding: 0 3px;
-  }
-  .navtools {
-    gap: 10px;
-  }
-  .navtools .cartlink {
-    background: transparent;
-    border: 0;
-    padding: 0;
-    gap: 3px;
-  }
-  .navtools .cartlink span {
-    display: none;
   }
   nav {
     display: none;
@@ -1288,14 +792,6 @@ footer small {
   .productbody small {
     font-size: 12px;
   }
-  .promo {
-    padding: 20px;
-    align-items: start;
-    flex-direction: column;
-  }
-  .promo h2 {
-    font-size: 24px;
-  }
   footer .wrap {
     gap: 12px;
   }
@@ -1317,33 +813,28 @@ footer small {
   }
   .cataloguelayout,
   .purchase,
-  .detail,
-  .fieldbook .detail {
+  .detail {
     display: block;
   }
-  .filters,
-  .fieldbook .filters {
+  .filters {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     margin-bottom: 12px;
     padding: 12px;
   }
-  .filters h2,
-  .fieldbook .filters h2 {
+  .filters h2 {
     grid-column: 1/-1;
     margin: 0;
     font-size: 16px;
   }
-  .filters label,
-  .fieldbook .filters label {
+  .filters label {
     display: grid;
     font-size: 12px;
     margin: 0;
     gap: 3px;
   }
-  .filters select,
-  .fieldbook .filters select {
+  .filters select {
     width: 100%;
     font-size: 13px;
   }
@@ -1356,16 +847,13 @@ footer small {
   .resultsbar select {
     font-size: 12px;
   }
-  .detailphoto,
-  .fieldbook .detailphoto,
-  .workbench .detailphoto {
+  .detailphoto {
     height: 250px;
   }
   .detail > div + div {
     margin-top: 18px;
   }
-  .page h1,
-  .workbench .page h1 {
+  .page h1 {
     font-size: 36px;
   }
   .linepic {
@@ -1400,81 +888,6 @@ footer small {
   .tracking li span {
     width: 21px;
     height: 21px;
-  }
-  .fieldhero {
-    margin-top: 16px;
-    grid-template-columns: 1fr;
-    padding: 15px 0;
-  }
-  .fieldtitle {
-    padding: 0;
-  }
-  .fieldhero h1 {
-    font-size: 56px;
-  }
-  .fieldhero h1 br {
-    display: none;
-  }
-  .fieldhero h1 em {
-    margin-left: 0.15em;
-  }
-  .fieldhero figure img {
-    height: 175px;
-  }
-  .fieldindex {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .fieldindex > b {
-    grid-column: 1/-1;
-  }
-  .fieldbook .familygrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 8px;
-  }
-  .fieldbook .familypic {
-    width: 46px;
-    height: 44px;
-  }
-  .fieldbook .familycard h3 {
-    font-size: 16px;
-  }
-  .fieldbook .familycard > div:last-child {
-    padding: 6px;
-  }
-  .workhero {
-    grid-template-columns: 1fr;
-  }
-  .workhero aside,
-  .workhero > div {
-    padding: 19px;
-  }
-  .workhero aside {
-    grid-template-columns: auto 1fr;
-    gap: 3px 12px;
-  }
-  .workhero aside svg {
-    grid-row: span 2;
-  }
-  .workhero aside strong {
-    font-size: 20px;
-  }
-  .workhero aside a {
-    grid-column: 2;
-  }
-  .workhero aside a svg {
-    width: 14px;
-    height: 14px;
-  }
-  .workbench .productgrid {
-    grid-template-columns: 1fr;
-  }
-  .workbench .purchase,
-  .workbench .detail {
-    padding: 12px;
-  }
-  .workbench .sectionhead h2 {
-    font-size: 28px;
   }
   .toast {
     bottom: 12px;

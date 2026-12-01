@@ -6,12 +6,6 @@
     "source_image": "https://mndentech.com/wp-content/uploads/2022/04/mn-dentech-logo-with-ltd-1.png"
   },
   {
-    "file": "logo.webp",
-    "subject": "Official logo; independently traced red and green inks",
-    "page": "https://mndentech.com/",
-    "source_image": "https://mndentech.com/wp-content/uploads/2022/04/mn-dentech-logo-with-ltd-1.png"
-  },
-  {
     "file": "logo-mark.svg",
     "subject": "Official logo; independently traced red and green inks",
     "page": "https://mndentech.com/",
@@ -96,12 +90,6 @@
     "source_image": "https://cdn.shopify.com/s/files/1/1775/5231/products/Eyelet_Catalog_photo.jpg?v=1518618117"
   },
   {
-    "file": "self-ligating.webp",
-    "subject": "Passive Self Ligating Brackets (Series Y)",
-    "page": "https://www.gsorthosupply.com/products/sliding-mbt-brackets",
-    "source_image": "https://cdn.shopify.com/s/files/1/2313/6487/products/SeriesY1.jpg?v=1611439875"
-  },
-  {
     "file": "pearl-kit.webp",
     "subject": "Pearl orthodontic bracket set",
     "page": "https://mndentech.com/pearl-bracket/",
@@ -124,12 +112,6 @@
     "subject": "Series A bracket, mesh base",
     "page": "https://www.gsorthosupply.com/products/bright-series-mini-roth-brackets",
     "source_image": "https://cdn.shopify.com/s/files/1/2313/6487/products/SeriesA1.jpg?v=1611442376"
-  },
-  {
-    "file": "hero.webp",
-    "subject": "Illustrative fixed appliance teaching model",
-    "method": "Built-in image generation",
-    "prompt": "A premium orthodontic studio product photograph, landscape 4:3. A single translucent frost-clear resin orthodontic teaching model, both upper and lower dental arches, aligned ivory white teeth wearing beautifully machined SILVER METAL BRACKETS linked by a thin metallic archwire. No pink gums, clear glass-like acrylic gums. Dynamic three-quarter front angle facing towards left, a gentle 12 degree tilt, floating above a pale lavender seamless studio backdrop, subtle soft shadow below. Model fills 72 percent of the frame, entire model visible, luxurious diffused lighting from upper left, strong tactile clarity on front brackets and realistic reflections on frosted resin. Background is solid pastel cool lilac #e9e5f8, no patterns. Dental catalogue editorial cover. No text, graphics, labels, symbols, border, hands or packaging."
   },
   {
     "file": "studio-bracket.webp",

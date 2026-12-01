@@ -14,10 +14,6 @@
   background: #fafbf8;
   border: 0;
 }
-.studio .navrow {
-  min-height: 78px;
-  gap: 7%;
-}
 .studio .brand {
   width: 234px;
 }
@@ -26,10 +22,6 @@
 }
 .studio nav a.active::after {
   background: var(--mn-red);
-}
-.studio .navtools .cartlink {
-  border-radius: 3px;
-  background: transparent;
 }
 .studio main:has(.studio-home) {
   width: 100%;
@@ -132,7 +124,7 @@
   background: #113522;
 }
 .studio-art img {
-  filter: hue-rotate(282deg) saturate(.62);
+  filter: hue-rotate(282deg) saturate(0.62);
 }
 .studio-kicker .studio-rule {
   width: 28px;
@@ -428,15 +420,6 @@
 .studio .productpic {
   height: clamp(150px, 14vw, 215px);
 }
-.studio-footer-tools {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.studio-footer-tools .switch {
-  color: #405650;
-}
 .inspection {
   border: 1px solid #b3c2bd;
   border-radius: 4px;
@@ -514,9 +497,6 @@
     display: grid;
     gap: 0;
   }
-  .studio .navrow {
-    gap: 4%;
-  }
   .studio .brand {
     width: 180px;
   }
@@ -532,17 +512,8 @@
   .studio-shell {
     width: calc(100% - 36px);
   }
-  .studio .navrow {
-    min-height: 63px;
-  }
   .studio .brand {
     width: 152px;
-  }
-  .studio .navtools {
-    gap: 9px;
-  }
-  .studio .navtools .cartlink {
-    border: 0;
   }
   .stage-interior {
     min-height: 0;
@@ -650,14 +621,6 @@
   .studio-family img {
     height: 52px;
   }
-  .studio-footer-tools {
-    width: 100%;
-    margin-left: 0;
-    justify-content: space-between;
-  }
-  .studio-footer-tools small {
-    width: auto;
-  }
 }
 @media (max-height: 520px) {
   .inspection figure img {
@@ -692,4 +655,34 @@
   .studio-copy h1 {
     font-size: clamp(68px, 9vw, 86px);
   }
+}
+.studio .productbody h3 {
+  margin-bottom: 5px;
+}
+.card-spec {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 13px;
+  color: var(--muted);
+}
+.product-enquiry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.studio .productcard .round {
+  width: 44px;
+  height: 44px;
+  background: var(--wash);
+}
+.studio .productcard .round:hover {
+  background: var(--primary);
+  color: white;
+}
+.contact-product {
+  object-fit: contain;
 }
