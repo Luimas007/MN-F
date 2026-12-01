@@ -114,11 +114,19 @@
     "source_image": "https://cdn.shopify.com/s/files/1/2313/6487/products/SeriesA1.jpg?v=1611442376"
   },
   {
-    "file": "studio-bracket.webp",
-    "mobile": "studio-bracket-small.webp",
-    "subject": "Illustrative stainless steel twin bracket on archwire",
-    "reference": "brackets.webp",
+    "file": "orthodontic-collection.webp",
+    "responsive": [
+      "orthodontic-collection-680.webp",
+      "orthodontic-collection-1024.webp"
+    ],
+    "subject": "Unassembled twin and ceramic brackets, a molar band and two loose archwires on slate",
+    "references": [
+      "brackets.webp",
+      "ceramic-brackets.webp",
+      "bands.webp",
+      "archwires.webp"
+    ],
     "method": "Built-in image generation",
-    "prompt": "Create a luxury industrial still life for a precision orthodontic product launch, wide landscape 3:2, edge to edge photograph. The reference is the shape of the stainless steel orthodontic TWIN BRACKET: faithfully preserve the distinctive four folded tie wings, central narrow archwire slot, tiny straight base, subtle undercut and asymmetrical hook. Place a single monumental macro bracket on a sleek fine gently curved steel archwire running THROUGH the slot from lower left to upper right and continuing out of frame. Three-quarter view, sculptural rotation 15 degrees clockwise; bracket floats centrally, fully visible, filling about 65 percent of frame width and height, wire sweeping across the surrounding darkness. Exquisitely real brushed platinum surfaces with subtle directional machining lines and precise polished edges. Long rectangular white softboxes create crisp silver reflection bands and one fine ice blue reflection. Deep ink blue studio backdrop, near black #101721 to left edge with slightly lighter midnight blue on right. One object in space, no stage, no teeth, no gums, no plaque. High contrast professional medium format focus-stacked product photograph, rich darks with clear silver highlights. No text, numbers, graphics, grids, glow, sparkles, UI, borders or logos."
+    "prompt": "Shoot one exquisite luxury industrial still life, landscape 3:2 horizontal edge-to-edge product photograph. Use the reference board ONLY as a physical shape guide to four separate unassembled orthodontic objects. Create one cohesive tabletop photograph, never a collage. On a deep forest charcoal green matte studio surface: at the front centre a sculptural polished stainless twin bracket with four precisely distinct tie wings and an EMPTY straight slot, at front right a smaller luminous translucent ceramic bracket with an EMPTY slot, behind to the upper right an anatomically contoured thin oval stainless molar band standing upright with open hollow center and small welded buccal tube, and in the upper left background two separate thin nested smooth U-shaped NiTi archwires resting flat. Keep archwires anatomically long relative to tiny brackets, a gentle sweep through the far background only, gap of dark visible tabletop between the wires and ANY solid component. NO wire through or touching any bracket, NO wire emerging from objects. Each wire has two clean open ends. Solid objects do not overlap. Physical steel bracket about a third of width of molar band; perspective enlarges the foreground brackets. Macro closeup, monumental but precise specimen photography, rich silver with fine metallic brushing, elongated crisp white softbox reflections, small defined contact shadows, minimal subtle falloff, soft translucent ceramic with readable edges. Generous spacing and deliberate composition: photograph contains quiet darker space along left edge and some breathing room all around group, strongest detail central right. Rest the objects on a single piece of finely honed deep emerald slate with one sharply cut diagonal bevel visible below. Premium editorial art direction, elegant, visually striking, focused, hyperreal commercial optical quality, high resolution. No packaging, lettering, logos, extra objects, teeth, hands, diagrams, glow or cyan lights."
   }
 ]

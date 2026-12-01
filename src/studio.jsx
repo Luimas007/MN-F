@@ -82,13 +82,11 @@ function StudioFeature() {
     <section className="studio-feature" aria-labelledby="studio-title">
       <div className="studio-stage">
         <picture className="studio-art">
-          <source
-            media="(max-width: 650px)"
-            srcSet="/assets/studio-bracket-small.webp"
-          />
           <img
-            src="/assets/studio-bracket.webp"
-            alt="Illustrative macro study of a stainless steel twin bracket on an archwire"
+            src="/assets/orthodontic-collection.webp"
+            srcSet="/assets/orthodontic-collection-680.webp 680w, /assets/orthodontic-collection-1024.webp 1024w, /assets/orthodontic-collection.webp 1536w"
+            sizes="(max-width: 650px) 100vw, (max-width: 980px) 56vw, (min-width: 1688px) 1080px, 64vw"
+            alt="Two loose archwires, a molar band, and separate metal and ceramic brackets arranged on deep green slate"
             width="1536"
             height="1024"
             fetchPriority="high"

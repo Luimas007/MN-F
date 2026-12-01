@@ -43,7 +43,7 @@
 .studio-art {
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 32%;
+  inset: 0 0 0 36%;
   display: block;
 }
 .studio-art img {
@@ -59,8 +59,8 @@
   background: linear-gradient(
     90deg,
     #081d14 0%,
-    rgba(8, 29, 20, 0.8) 8%,
-    transparent 34%
+    rgba(8, 29, 20, 0.65) 4%,
+    transparent 18%
   );
 }
 .stage-interior {
@@ -123,9 +123,7 @@
 .studio-art {
   background: #113522;
 }
-.studio-art img {
-  filter: hue-rotate(282deg) saturate(0.62);
-}
+
 .studio-kicker .studio-rule {
   width: 28px;
   height: 5px;
@@ -518,19 +516,20 @@
   .stage-interior {
     min-height: 0;
     display: block;
-    padding: 31px 0 clamp(224px, 61vw, 334px);
+    padding: 31px 0 calc(100vw * 2 / 3 + 10px);
   }
   .studio-art {
     inset: auto 0 0;
     width: 100%;
-    height: clamp(224px, 64vw, 350px);
+    height: auto;
+    aspect-ratio: 3 / 2;
   }
   .studio-art img {
     object-fit: cover;
-    object-position: 50% 54%;
+    object-position: center;
   }
   .studio-art::after {
-    background: linear-gradient(180deg, #081d14, transparent 20%);
+    background: linear-gradient(180deg, #081d14, transparent 8%);
   }
   .studio-copy {
     width: 100%;
@@ -639,15 +638,36 @@
   }
 }
 @media (min-width: 651px) and (max-width: 980px) {
+  .stage-interior {
+    min-height: 400px;
+    padding-block: 34px;
+  }
+  .studio-actions {
+    gap: 16px;
+  }
+  .studio-primary {
+    padding-inline: 15px;
+  }
   .studio-art {
-    left: 44%;
+    inset: 50% 0 auto auto;
+    width: 56%;
+    aspect-ratio: 3 / 2;
+    transform: translateY(-50%);
+    mask-image: linear-gradient(
+      180deg,
+      transparent,
+      black 6%,
+      black 93%,
+      transparent
+    );
+    background: #081d14;
   }
   .studio-art img {
-    object-fit: cover;
-    object-position: 51% 50%;
+    object-fit: contain;
+    object-position: center;
   }
   .studio-art::after {
-    background: linear-gradient(90deg, #081d14, transparent 24%);
+    background: linear-gradient(90deg, #081d14, transparent 12%);
   }
   .studio-copy {
     width: 43%;
@@ -685,4 +705,22 @@
 }
 .contact-product {
   object-fit: contain;
+}
+
+@media (min-width: 1500px) {
+  .studio-art {
+    left: auto;
+    right: max(0px, calc(50% - 900px));
+    width: min(64%, 1080px);
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      black 12%,
+      black 94%,
+      transparent
+    );
+  }
+  .studio-art img {
+    object-position: center 15%;
+  }
 }

@@ -4,7 +4,7 @@ MN Dentech’s selected frontend serves orthodontists, dentists and clinics. The
 
 ## Design and navigation
 
-- Use the official red-and-green MN Dentech identity, deep green surfaces, DM Sans, stainless steel product imagery and restrained spacing. The hero shows an illustrative twin bracket. Its inspection dialog uses sourced product photographs.
+- Use the official red-and-green MN Dentech identity, deep green surfaces, DM Sans, stainless steel product imagery and restrained spacing. The hero shows a generated still life of separate metal and ceramic brackets, molar band and preformed archwires. Its inspection dialog uses sourced product photographs.
 - The Pearl bracket collection features MN Dentech’s official packaging. Keep product-family links, search, cart and contact accessible on narrow screens and by keyboard.
 - The home page opens at the site root. Existing links under `/#/studio` work on static hosts. Catalogue, orders and contact screens load on demand.
 
