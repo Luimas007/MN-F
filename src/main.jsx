@@ -1,13 +1,23 @@
-import React, { Component, useEffect } from "react";
+import React, { Component, Suspense, lazy, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { useRoute, ShopProvider } from "./shop";
 import { concepts } from "./data";
 import { Header, Footer, Empty } from "./ui";
-import { Catalogue, Detail } from "./catalogue";
-import { Cart, Checkout, Orders } from "./orders";
 import { Home, Categories } from "./home";
 import "./style.css";
 import "./studio.css";
+import "./navigation.css";
+const loadCatalogue = () => import("./catalogue");
+const loadOrders = () => import("./orders");
+function lazyPage(load, name) {
+  return lazy(() => load().then((module) => ({ default: module[name] })));
+}
+const Catalogue = lazyPage(loadCatalogue, "Catalogue");
+const Detail = lazyPage(loadCatalogue, "Detail");
+const Cart = lazyPage(loadOrders, "Cart");
+const Checkout = lazyPage(loadOrders, "Checkout");
+const Orders = lazyPage(loadOrders, "Orders");
+const Contact = lazyPage(() => import("./contact"), "Contact");
 class Boundary extends Component {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -38,6 +48,7 @@ function App() {
     catalogue: <Catalogue slug={slug} query={query} />,
     categories: <Categories standalone />,
     product: <Detail slug={slug} />,
+    contact: <Contact />,
     cart: <Cart />,
     checkout: <Checkout />,
     orders: <Orders slug={slug} placed={query.has("placed")} />,
@@ -49,7 +60,17 @@ function App() {
       <div className={"site " + concept}>
         <Header key={page} page={page} slug={slug} />
         <main tabIndex={-1} id="main-content" className="wrap">
-          <Boundary key={location.hash}>{content}</Boundary>
+          <Boundary key={location.hash}>
+            <Suspense
+              fallback={
+                <p className="page" role="status">
+                  Loading page…
+                </p>
+              }
+            >
+              {content}
+            </Suspense>
+          </Boundary>
         </main>
         <Footer page={page} slug={slug} />
       </div>

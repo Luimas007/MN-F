@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { concepts, familyBySlug, money } from "./data";
 import { useShop, path } from "./shop";
+import { StudioHeader } from "./studio-header";
 export function Photo({ src, alt, className = "", priority = false }) {
   const [failed, setFailed] = useState(false);
   return failed ? (
@@ -95,65 +96,78 @@ export function Header({ page, slug }) {
       >
         Skip to content
       </a>
-      {concept !== "studio" && (
-        <div className="topbar">
-          <div className="wrap">
-            <span className="topline">
-              <Boxes size={15} /> Professional orthodontic supplies
-            </span>
-            <ConceptSwitch nextPage={nextPage} />
-          </div>
-        </div>
-      )}
-      <header>
-        <div className="wrap navrow">
+      {concept === "studio" ? (
+        <StudioHeader page={page} slug={slug}>
           <Brand />
-          <nav className={menu ? "opened" : ""} aria-label="Main navigation">
-            {links.map(([p, label]) => (
-              <a
-                key={p}
-                className={page === p ? "active" : ""}
-                aria-current={page === p ? "page" : undefined}
-                href={href(p)}
-                onClick={() => setMenu(false)}
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-          <div className="navtools">
-            <a
-              href={href("catalogue?focus=search")}
-              aria-label="Search catalogue"
-            >
-              <Search />
-            </a>
-            <a href={href("orders")} aria-label="Orders" className="orderlink">
-              <Package />
-              <span>Orders</span>
-            </a>
-            <a
-              className="cartlink"
-              href={href("cart")}
-              aria-label={
-                "Cart, " + cart.reduce((s, i) => s + i.qty, 0) + " items"
-              }
-            >
-              <ShoppingBag />
-              <span>Cart</span>
-              <b>{cart.reduce((s, i) => s + i.qty, 0)}</b>
-            </a>
-            <button
-              aria-label="Toggle navigation"
-              aria-expanded={menu}
-              className="hamburger"
-              onClick={() => setMenu(!menu)}
-            >
-              {menu ? <X /> : <Menu />}
-            </button>
+        </StudioHeader>
+      ) : (
+        <>
+          <div className="topbar">
+            <div className="wrap">
+              <span className="topline">
+                <Boxes size={15} /> Professional orthodontic supplies
+              </span>
+              <ConceptSwitch nextPage={nextPage} />
+            </div>
           </div>
-        </div>
-      </header>
+          <header>
+            <div className="wrap navrow">
+              <Brand />
+              <nav
+                className={menu ? "opened" : ""}
+                aria-label="Main navigation"
+              >
+                {links.map(([p, label]) => (
+                  <a
+                    key={p}
+                    className={page === p ? "active" : ""}
+                    aria-current={page === p ? "page" : undefined}
+                    href={href(p)}
+                    onClick={() => setMenu(false)}
+                  >
+                    {label}
+                  </a>
+                ))}
+              </nav>
+              <div className="navtools">
+                <a
+                  href={href("catalogue?focus=search")}
+                  aria-label="Search catalogue"
+                >
+                  <Search />
+                </a>
+                <a
+                  href={href("orders")}
+                  aria-label="Orders"
+                  className="orderlink"
+                >
+                  <Package />
+                  <span>Orders</span>
+                </a>
+                <a
+                  className="cartlink"
+                  href={href("cart")}
+                  aria-label={
+                    "Cart, " + cart.reduce((s, i) => s + i.qty, 0) + " items"
+                  }
+                >
+                  <ShoppingBag />
+                  <span>Cart</span>
+                  <b>{cart.reduce((s, i) => s + i.qty, 0)}</b>
+                </a>
+                <button
+                  aria-label="Toggle navigation"
+                  aria-expanded={menu}
+                  className="hamburger"
+                  onClick={() => setMenu(!menu)}
+                >
+                  {menu ? <X /> : <Menu />}
+                </button>
+              </div>
+            </div>
+          </header>
+        </>
+      )}
     </>
   );
 }
@@ -166,6 +180,7 @@ export function Footer({ page, slug }) {
         <span>Orthodontic supply catalogue</span>
         <a href={href("catalogue")}>Catalogue</a>
         <a href={href("orders")}>Orders</a>
+        {concept === "studio" && <a href={href("contact")}>Contact us</a>}
         {concept === "studio" ? (
           <div className="studio-footer-tools">
             <small>Demo store</small>

@@ -45,7 +45,12 @@ for (const concept of ["studio", "fieldbook", "workbench"]) {
       ).toBeTruthy();
     }
     await page.goto("/#/" + concept);
-    await page.getByRole("link", { name: "Search catalogue" }).click();
+    await page
+      .getByRole(concept === "studio" ? "button" : "link", {
+        name: "Search catalogue",
+        exact: true,
+      })
+      .click();
     const cards = page.locator(".productcard");
     await page.getByLabel("Search products").fill("unmatchedxyz");
     await expect(page.getByText("No matching products")).toBeVisible();
@@ -108,3 +113,40 @@ for (const concept of ["studio", "fieldbook", "workbench"]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("studio header search, navigation and contact", async ({ page }) => {
+  await page.goto("/#/studio");
+  const nav = page.getByRole("navigation", { name: "Product navigation" });
+  const menu = page.getByRole("button", { name: "Open navigation" });
+  const mobile = await menu.isVisible();
+  if (mobile) {
+    await menu.click();
+    await expect(nav).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeFocused();
+    await menu.click();
+  }
+  await nav.getByRole("link", { name: "Archwires", exact: true }).click();
+  await expect(page.getByLabel("Product category")).toHaveValue("archwires");
+  if (mobile) await menu.click();
+  await nav.getByRole("link", { name: "Contact us" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Contact us.",
+  );
+  await expect(
+    page.getByRole("link", { name: "mndentech@yahoo.com" }),
+  ).toHaveAttribute("href", "mailto:mndentech@yahoo.com");
+  await expect(page.locator('a[href^="tel:"]')).toHaveCount(2);
+  const search = page.getByRole("searchbox", { name: "Search the catalogue" });
+  if (await search.isVisible()) {
+    await search.fill("NiTi");
+    await search.press("Enter");
+    await expect(page.getByLabel("Search products")).toHaveValue("NiTi");
+    await expect(page.locator(".productcard")).toHaveCount(1);
+  } else {
+    await page
+      .getByRole("button", { name: "Search catalogue", exact: true })
+      .click();
+    await expect(page.getByLabel("Search products")).toBeFocused();
+  }
+});
